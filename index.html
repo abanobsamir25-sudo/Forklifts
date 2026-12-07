@@ -92,6 +92,7 @@ form{display:grid;gap:12px}
 /* ====== الإعدادات: ضع رابط مشروع Supabase والمفتاح anon فقط (ممنوع service_role) ====== */
 const CFG={URL:"https://pppmmhdtqiyqxkcsbvta.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwcG1taGR0cWl5cXhrY3NidnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTAxMzksImV4cCI6MjExMjE4NjEzOX0.vOWCg6XVA4YRSUYvatAVkdun6JFY8x3uDgEYiRiLLOU"};
 
+const BUILD="v2";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES={diesel:"ديزل",electric:"كهرباء",scissor:"سيزر ليفت"};
@@ -363,7 +364,7 @@ const refresh=async()=>{await load();if(!busy())render()};
 /* ====== الدخول والتشغيل ====== */
 function loginScreen(msg){$("#app").innerHTML=`<div class="login"><div class="card"><div class="brand" style="color:var(--navy);border:0">لينك مصر · إدارة الكلاركات</div>
   <form id="lf"><label>الإيميل<input type="email" id="em" value="${esc(localStorage.fk_email||"")}" required autocomplete="username"></label><label>الباسورد<input type="password" id="pw" required autocomplete="current-password"></label>
-  <button class="btn pri">دخول</button><div style="color:var(--bad)">${esc(msg||"")}</div></form></div></div>`;
+  <button class="btn pri">دخول</button><div class="sub" style="font-size:11px">${BUILD}</div><div style="color:var(--bad)">${esc(msg||"")}</div></form></div></div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const em=$("#em").value.trim();localStorage.fk_email=em;
     const{data,error}=await sb.auth.signInWithPassword({email:em,password:$("#pw").value});
     if(error)return loginScreen(error.message==="Invalid login credentials"?"الإيميل أو الباسورد غير صحيح":error.message);boot(data.session)}}
@@ -375,7 +376,8 @@ async function boot(session){S.user=session.user;
   setInterval(()=>{if(navigator.onLine)refresh()},120000)}
 (async function init(){
   if(!CFG.URL.startsWith("http")){$("#app").innerHTML='<div class="login card"><h1>الإعداد ناقص</h1><p class="sub">ضع رابط مشروع Supabase والمفتاح anon في أول ملف index.html.</p></div>';return}
-  sb=supabase.createClient(CFG.URL,CFG.KEY);
+  const clean=x=>String(x).replace(/[^\x21-\x7E]/g,"");
+  sb=supabase.createClient(clean(CFG.URL),clean(CFG.KEY));
   const v=new URLSearchParams(location.search).get("view");
   if(v){S.view=true;S.token=v;await load();render();setInterval(()=>load().then(render),60000);return}
   const{data:{session}}=await sb.auth.getSession();
