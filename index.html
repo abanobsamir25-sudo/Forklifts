@@ -113,6 +113,18 @@ form{display:grid;gap:12px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 @media(max-width:820px){.cmd{flex-direction:column-reverse;align-items:flex-start;padding:20px}.cmd h1{font-size:21px}.cmd-r{width:130px;height:130px;align-self:center}.ring-t b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.tok.bad,.tok.warn,.ringv{animation:none}}
+
+.tb{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+.lp{display:inline-flex;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}.lp img{display:block;width:auto}
+aside .brand{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cmd-l{flex:1;min-width:0}.cmd-m{flex:none;width:min(300px,28%)}.cmd-m .hero-svg{width:100%;height:auto}
+.eb{margin:14px 0 4px;opacity:.75;font-size:13px}.cmd h1{display:flex;align-items:center;gap:10px;font-size:25px;margin:0 0 8px}
+.sd{width:12px;height:12px;border-radius:50%;flex:none;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:sdp 2s infinite}.sd.w{background:#f5b800}.sd.b{background:#ff5468}
+@keyframes sdp{70%{box-shadow:0 0 0 10px transparent}}
+.chipx{display:inline-block;margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 12px;font-size:13px}
+.login .tb{justify-content:center}
+@media(max-width:820px){.cmd-m{width:70%;align-self:center}.cmd h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.sd{animation:none}}
 </style>
 </head>
 <body>
@@ -125,7 +137,24 @@ form{display:grid;gap:12px}
 /* ====== الإعدادات: ضع رابط مشروع Supabase والمفتاح anon فقط (ممنوع service_role) ====== */
 const CFG={URL:"https://pppmmhdtqiyqxkcsbvta.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwcG1taGR0cWl5cXhrY3NidnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTAxMzksImV4cCI6MjExMjE4NjEzOX0.vOWCg6XVA4YRSUYvatAVkdun6JFY8x3uDgEYiRiLLOU"};
 
-const BUILD="v2";
+const BUILD="v3";
+
+/* ====== اللغة (عربي / English) ====== */
+let LANG=localStorage.fk_lang||"ar";
+const EN={"،": ",", "، وهنا تحدد دوره.": ", and you set its role here.", "آخر القراءات": "Latest readings", "آخر النشاط": "Recent activity", "آخر تحديث": "Last updated", "آخر صيانة": "Last service", "آخر فتح": "Last opened", "آخر قراءة": "Last reading", "آخر قراءة منذ": "Last reading since", "أجهزة الأمان تعمل": "Safety devices working", "أدمن": "Admin", "أضف كلاركات لتظهر الخريطة": "Add forklifts to see the map", "أضفها من الإدارة": "Add it from Admin", "أعطال مفتوحة": "Open faults", "أقل من الحالية": "below the current value", "أنت في وضع المشاهدة فقط. لا يمكن التعديل.": "You are in view-only mode. Editing is disabled.", "أي شخص معه الرابط يشوف البيانات بدون تسجيل دخول. اجعل المدة قصيرة وألغِه بعد الاجتماع.": "Anyone with the link can see the data without signing in. Keep the duration short and revoke it after the meeting.", "أيام": "days", "إبلاغ عن عطل": "Report a fault", "إجمالي ساعات التشغيل": "Total operating hours", "إدارة الكلاركات": "Forklift Management", "إدخال": "Enter", "إضافة عضو": "Add member", "إضافة كلارك": "Add forklift", "إغلاق العطل": "Close fault", "إغلاق العطل؟": "Close this fault?", "إلغاء": "Revoke", "إلغاء الرابط؟": "Revoke this link?", "إنشاء ونسخ": "Create & copy", "احتياطي": "Standby", "اسم الفني": "Technician name", "اضغط على أي مستوى لتسجيل الصيانة.": "Tap any level to log a service.", "اطلب من الأدمن إضافة إيميلك.": "Ask the admin to add your email.", "اكتب كود الكلارك": "Type the forklift code", "الأحداث": "Events", "الأخضر": "Green", "الأخضر سليم، البرتقالي قريب (أقل من": "Green = healthy, orange = due soon (under", "الأعطال": "Faults", "الأعلى تشغيلًا": "Most operated", "الأقرب أولًا": "Nearest first", "الأنوار والهورن تعمل": "Lights and horn working", "الإدارة": "Admin", "الإدخال الأسبوعي": "Weekly entry", "الإطارات سليمة": "Tires in good condition", "الإعداد ناقص": "Setup incomplete", "الإعدادات": "Settings", "الإيميل": "Email", "الإيميل (نفس إيميل حساب": "Email (same as the account email in", "الإيميل أو الباسورد غير صحيح": "Incorrect email or password", "الاسم": "Name", "الاسم (مثال: اجتماع الإدارة)": "Name (e.g. Management meeting)", "الاسم/الوصف": "Name / description", "الالتزام آخر 8 أسابيع": "Compliance over the last 8 weeks", "الباسورد": "Password", "الباسورد غير صحيح": "Incorrect password", "التاريخ": "Date", "التزام الإدخال الأسبوعي": "Weekly entry compliance", "التفاصيل": "Details", "التكلفة": "Cost", "التكلفة (اختياري)": "Cost (optional)", "التنبيهات": "Alerts", "الحالة": "Status", "الحساب نفسه (إيميل وباسورد) يتم إنشاؤه من": "The account itself (email and password) is created from", "الدور": "Role", "الرابط غير صالح": "Invalid link", "الرقم التسلسلي": "Serial number", "الزيادة": "The increase", "الساعات": "Hours", "الساعات الحالية": "Current hours", "السعة (كجم)": "Capacity (kg)", "الشحن %": "Charge %", "الصاري والشوكات/المقص سليمة": "Mast, forks / scissor in good condition", "الصيانة الأكبر تُحسب للأصغر (صيانة 1000 تحسب 250 و500 كمان).": "A larger service counts for the smaller ones (a 1000 service also covers 250 and 500).", "الصيانة": "Maintenance", "الصيانة الدورية": "Periodic maintenance", "الصيانة بعد": "Service in", "العطل": "Fault", "العنوان": "Title", "الفرامل تعمل": "Brakes working", "الفني": "Technician", "القيم الافتراضية مبدئية، راجعها مع كتالوج كل ماركة.": "Default values are preliminary; check them against each brand's catalog.", "الكلارك": "Forklift", "الكلارك غير موجود": "Forklift not found", "الكلاركات": "Forklifts", "الكود": "Code", "الكود غير مطابق": "Code does not match", "الكود مستخدم بالفعل": "Code already in use", "الكود مطلوب": "Code is required", "الماركة": "Brand", "المتبقي": "Remaining", "المدة": "Duration", "المستوى": "Level", "المستوى موجود بالفعل": "Level already exists", "المستويات": "Levels", "المصنع": "Factory", "المطلوب": "Required work", "المظهر": "Theme", "الموديل": "Model", "الموعد القادم": "Next due", "الموقع داخل المصنع": "Location in factory", "النوع": "Type", "الوقود %": "Fuel %", "امسح لتسجيل القراءة": "Scan to log a reading", "انسخ الرابط": "Copy the link", "باسورد حسابك": "Your account password", "باقي": "Left", "بالساعات": "in hours", "بحث بالكود أو الاسم أو الموديل": "Search by code, name or model", "بدون إنترنت": "Offline", "بدون انتهاء": "No expiry", "تأكد من الملصق أو حدّث التطبيق.": "Check the label or refresh the app.", "تأكيد الحفظ؟": "Confirm saving?", "تجاوزت الموعد بـ": "Past due by", "تحتاج إجراء": "Needs action", "تدخل": "attention", "تركيبة الأسطول": "Fleet mix", "تسجيل الصيانة": "Log service", "تسجيل العطل": "Log fault", "تسجيل صيانة": "Log service", "تصدير القراءات": "Export readings", "تعديل": "Edit", "تعديل كلارك": "Edit forklift", "تعديل مستوى": "Edit level", "تعديل منتظر اترفض": "A queued change was rejected", "تعديل منتظر للمزامنة": "change(s) waiting to sync", "تفاصيل الكلارك": "Forklift details", "تم الحذف": "Deleted", "تم الحفظ": "Saved", "تم الحفظ وتزامن مع السحابة.": "Saved and synced to the cloud.", "تم تسجيل": "Logged", "تم تسجيل الصيانة": "Service logged", "تم تسجيل العطل": "Fault logged", "تم تسجيل قراءة في الأسبوع. الأعمدة من الأقدم (يمين) للأحدث (يسار).": "recorded a reading that week. Columns run from oldest to newest.", "تم نسخ الرابط": "Link copied", "تم هذا الأسبوع": "Done this week", "تمت · باقي": "Done · Left", "ثم": "then", "جاهزية الأسطول": "Fleet readiness", "حالة الكلارك": "Forklift status", "حد التنبيه قبل الصيانة (بالساعات)": "Alert threshold before service (hours)", "حذف": "Delete", "حذف العضو؟": "Delete this member?", "حذف المستوى؟": "Delete this level?", "حذف كلارك": "Delete forklift", "حذف نهائي": "Delete permanently", "حسابك غير مضاف لفريق العمل": "Your account is not on the team", "حسابك للمشاهدة فقط ولا يسمح بالتسجيل.": "Your account is view-only and cannot log entries.", "حفظ": "Save", "حفظ القراءة": "Save reading", "خروج": "Sign out", "خريطة الأسطول الآن": "Fleet map — live", "خطأ تحميل": "Load error", "خطط الصيانة الدورية": "Periodic maintenance plans", "دخول": "Sign in", "ديزل": "Diesel", "رابط مشاهدة جديد": "New view link", "رابط مشاهدة فقط": "View-only link", "رجوع": "Back", "روابط المشاهدة فقط": "View-only links", "س": "h", "ساعات آخر صيانة (نقطة البداية لو مفيش سجل)": "Last service hours (starting point if no record)", "ساعات التشغيل": "Operating hours", "ساعات التشغيل الحالية": "Current operating hours", "ساعات غير صحيحة": "Invalid hours", "ساعة": "hours", "ساعة (موعدها عند": "hours (due at", "ساعة قريبة": "hours due soon", "ساعة كبيرة. تأكيد؟": "hours is large. Confirm?", "ساعة متأخرة": "hours overdue", "ساعة)، الأحمر متأخر.": "hours), red = overdue.", "سجل الصيانة": "Service history", "سجّل أول قراءة": "Log the first reading", "سليم": "Healthy", "سليمة": "Healthy", "سنة الصنع": "Year of manufacture", "سيتم حذف": "This will delete", "سيزر": "Scissor", "سيزر ليفت": "Scissor lift", "شحن البطارية %": "Battery charge %", "شغّال": "Running", "صباح الخير": "Good morning", "صيانة": "Service", "صيانة قريبة": "Service due soon", "صيانة متأخرة": "Service overdue", "ضع رابط مشروع": "Put the project URL of", "طباعة": "Print", "عداد الساعات": "Hour meter", "عطل": "Fault", "عطل مفتوح": "Open fault", "عطلان": "Faulty", "عند": "At", "عند ساعات": "At hours", "غير سليم": "Not OK", "غير متاح": "Unavailable", "غير محدد": "Unspecified", "غير موجود": "Not found", "فتح": "Open", "فتح التطبيق": "Open the app", "فحوصات": "Checks", "فريق العمل": "Team", "فعّال": "Active", "فني (إدخال فقط)": "Technician (entry only)", "فني (إدخال)": "Technician (entry)", "في أول ملف": "at the top of", "في الصيانة": "In maintenance", "قراءة": "Reading", "قراءة أخرى": "Another reading", "قريبة": "Due soon", "كل الأنواع": "All types", "كل التحذيرات مجمعة هنا بعيدًا عن الصفحة الرئيسية.": "All warnings are collected here, away from the home page.", "كل المصانع": "All factories", "كل كام ساعة": "Every how many hours", "كل ملصق يفتح نموذج إدخال قراءة الكلارك مباشرة (بعد تسجيل الدخول). العنوان": "Each label opens the forklift's reading form directly (after sign-in). Address", "كلارك": "forklift(s)", "كلارك في": "forklift(s) in", "كهرباء": "Electric", "لا توجد أعطال": "No faults", "لا توجد أي قراءة مسجلة": "No readings recorded", "لا توجد خطة": "No plan", "لا توجد خطة صيانة لهذا النوع": "No maintenance plan for this type", "لا توجد خطط صيانة": "No maintenance plans", "لا توجد قراءات": "No readings", "لا توجد قراءة منذ أكثر من أسبوع": "No reading for over a week", "لا توجد نتائج.": "No results.", "لا خطة": "No plan", "لا يوجد": "None", "لا يوجد تسريب هيدروليك": "No hydraulic leaks", "لا يوجد ما يحتاج تدخل": "Nothing needs attention", "لا يوجد نشاط بعد": "No activity yet", "للتأكيد": "to confirm", "للمتابعة": "To watch", "لم يُسجَّل": "Not logged", "لينك مصر": "Link Misr", "لينك مصر · إدارة الكلاركات": "Link Misr · Forklift Management", "لينك مصر · مركز متابعة الكلاركات": "Link Misr · Forklift Monitoring Center", "متأخرة": "Overdue", "متزامن": "Synced", "محتاج تدخل": "Needs attention", "محفوظ على الجهاز": "Saved on device", "محفوظة على الجهاز": "Saved on device", "محفوظة على الجهاز وستتزامن عند رجوع الإنترنت.": "Saved on this device and will sync when the internet returns.", "مدرج الصيانة": "Service runway", "مساء الخير": "Good afternoon", "مساء النور": "Good evening", "مستوى الوقود %": "Fuel level %", "مستوى صيانة": "Service level", "مستوى صيانة جديد": "New service level", "مشاهد": "Viewer", "مشاهدة فقط": "View only", "مغلق": "Closed", "مفتوح": "Open", "ملاحظات": "Notes", "ملاحظة": "notes", "ملاحظة فحص أسبوعي": "Weekly check note", "ملصقات QR": "QR labels", "ملصقات": "Labels", "ملغي": "Revoked", "من": "of", "منتظر": "pending", "منتهي": "Expired", "منذ": "since", "مواقع.": "sites.", "نسخ الرابط": "Copy link", "نظرة عامة": "Overview", "هذا الأسبوع.": "this week.", "هذا الرابط منتهي أو تم إلغاؤه. اطلب رابطًا جديدًا من المسؤول.": "This link has expired or been revoked. Ask the admin for a new one.", "والمفتاح": "and the key", "وضع المشاهدة": "View mode", "وكل قراءاته وصيانته وأعطاله نهائيًا.": "and all its readings, services and faults permanently.", "يحتاج تدخل": "Needs attention", "يوم": "days", "يحتاج تدخل اليوم": "need attention today", "الأسطول مستقر مع": "Fleet is stable with", "صيانات قريبة": "upcoming services", "الأسطول بحالة ممتازة": "Fleet in excellent condition", "موزعة على": "across", "مواقع": "sites", "أقرب صيانة": "Next service", "بعد": "in", "جاهزة": "ready", "ديزل · كهرباء · سيزر": "Diesel · Electric · Scissor", "ديزل D": "Diesel D", "الأسطول": "Fleet", "ما يحتاج تدخل": "needs no attention", "مظهر": "Theme", "ممتاز": "Excellent", "D ديزل · E كهرباء · S سيزر": "D Diesel · E Electric · S Scissor"};
+const AL="\\u0621-\\u063A\\u0641-\\u064A\\u0671-\\u06D3";
+const RE=new RegExp("(?<![" + AL + "])(?:" + Object.keys(EN).sort((a,b)=>b.length-a.length).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")(?![" + AL + "])","g");
+const AR=/[\u0600-\u06FF]/;
+const tr=s=>LANG==="en"?String(s).replace(RE,m=>EN[m]??m):s;
+function trNode(n){
+  if(n.nodeType===3){const v=n.nodeValue;if(AR.test(v)){const t=tr(v);if(t!==v)n.nodeValue=t}return}
+  if(n.nodeType!==1||n.tagName==="SCRIPT"||n.tagName==="STYLE")return;
+  for(const a of["title","placeholder","aria-label"]){const v=n.getAttribute(a);if(v&&AR.test(v))n.setAttribute(a,tr(v))}
+  n.childNodes.forEach(trNode)}
+new MutationObserver(ms=>{if(LANG!=="en")return;ms.forEach(m=>{m.addedNodes.forEach(trNode);if(m.type==="characterData")trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function applyDir(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="en"?"ltr":"rtl";document.title=LANG==="en"?"Forklift Management | Link Misr":"إدارة الكلاركات | لينك مصر"}
+const _confirm=window.confirm.bind(window),_prompt=window.prompt.bind(window);window.confirm=m=>_confirm(tr(m));window.prompt=(m,d)=>_prompt(tr(m),d);
+applyDir();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES={diesel:"ديزل",electric:"كهرباء",scissor:"سيزر ليفت"};
@@ -143,6 +172,9 @@ const byId=id=>S.forklifts.find(f=>f.id===id);
 const byCode=c=>S.forklifts.find(f=>f.code.toLowerCase()===String(c).toLowerCase());
 const isAdmin=()=>!S.view&&S.role==="admin";
 const canWrite=()=>!S.view&&(S.role==="admin"||S.role==="operator");
+const tbar=()=>`<div class="tb noprint"><button class="btn sm" data-act="lang">${LANG==="en"?"عربي":"EN"}</button><button class="btn sm" data-act="theme" title="${LANG==="en"?"Theme":"المظهر"}">${S.theme==="dark"?"☀":"☾"}</button></div>`;
+const logo=(h=34)=>`<span class="lp"><img src="logo.png" alt="Link Misr" style="height:${h}px"></span>`;
+function rerender(){applyDir();if(S.view||S.user)render();else if(sb)loginScreen();if(LANG==="en")trNode(document.body)}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3800)}
 function modal(h){$("#mbox").innerHTML=h;$("#modal").classList.add("on")}
 function closeModal(){$("#modal").classList.remove("on");$("#mbox").innerHTML=""}
@@ -199,7 +231,7 @@ async function flush(){if(flushing||S.view||!sb||!navigator.onLine)return;flushi
     q=q.slice(1);setQ(q)}
     await load();render()}finally{flushing=false}}
 function updSync(){let e=$("#sync");if(!e){e=document.createElement("div");e.id="sync";document.body.appendChild(e)}
-  if(S.view){e.textContent="مشاهدة فقط"+(S.upd?` · آخر تحديث ${S.upd.toLocaleTimeString("ar-EG")}`:"");return}
+  if(S.view){e.textContent="مشاهدة فقط"+(S.upd?` · آخر تحديث ${S.upd.toLocaleTimeString(LANG==="en"?"en-GB":"ar-EG")}`:"");return}
   const n=Q().length;e.textContent=!navigator.onLine?`بدون إنترنت${n?` · ${n} منتظر`:""}`:n?`${n} تعديل منتظر للمزامنة`:"متزامن"}
 window.addEventListener("online",()=>{updSync();flush()});window.addEventListener("offline",updSync);
 window.addEventListener("beforeunload",e=>{if(Q().length){e.preventDefault();e.returnValue=""}});
@@ -221,11 +253,12 @@ function render(){
   const na=alerts().filter(x=>x.lv!=="n").length;
   const items=NAV.filter(n=>n[0]!=="admin"||isAdmin());
   const nav=items.map(([k,t])=>`<a class="nav ${p===k?"on":""}" href="#/${k}"><span>${t}</span>${k==="alerts"&&na?`<span class="b">${na}</span>`:""}</a>`).join("");
-  app.innerHTML=`<div id="shell"><aside><div class="brand">لينك مصر<small>إدارة الكلاركات</small></div>${nav}
-  <div class="side-foot">${S.view?"وضع المشاهدة":esc(S.user?.email||"")+"<br>"+ROLES[S.role]}<br>${S.view?"":`<a href="#" data-act="theme" style="color:#fff">◐ المظهر</a> · <a href="#" data-act="out" style="color:#fff">خروج</a>`}</div></aside>
-  <main>${S.view?'<div class="hint noprint" style="margin-bottom:12px">أنت في وضع المشاهدة فقط. لا يمكن التعديل.</div>':""}${page}</main></div><div class="tabsm">${nav}</div>`;
+  app.innerHTML=`<div id="shell"><aside><div class="brand">${logo(30)}<small>إدارة الكلاركات</small></div>${nav}
+  <div class="side-foot">${S.view?"وضع المشاهدة":esc(S.user?.email||"")+"<br>"+ROLES[S.role]}<br>${S.view?"":`<a href="#" data-act="out" style="color:#fff">خروج</a>`}</div></aside>
+  <main>${tbar()}${S.view?'<div class="hint noprint" style="margin-bottom:12px">أنت في وضع المشاهدة فقط. لا يمكن التعديل.</div>':""}${page}</main></div><div class="tabsm">${nav}</div>`;
   if(p==="labels")drawQR();
 }
+function heroSvg(){return`<svg class="hero-svg" viewBox="0 0 400 230" aria-hidden="true"><g class="lift"><rect x="282" y="30" width="12" height="150" rx="4" fill="#cfd9ec"/><rect x="306" y="30" width="8" height="150" rx="4" fill="#9fb2d3"/><rect x="262" y="160" width="100" height="9" rx="3" fill="#e9eef8"/><rect x="300" y="116" width="52" height="44" rx="4" fill="#c58a4a"/><rect x="300" y="116" width="52" height="8" fill="#a8723a"/></g><path d="M50 175V112q0-24 24-24h70l26-34h50v121z" fill="#f5b800"/><rect x="154" y="62" width="62" height="44" rx="6" fill="#0e1d38" opacity=".85"/><rect x="60" y="120" width="120" height="10" rx="3" fill="#111" opacity=".25"/><g class="wheel"><circle cx="105" cy="182" r="28" fill="#111"/><circle cx="105" cy="182" r="12" fill="#6b7a93"/><rect x="102" y="156" width="6" height="52" fill="#6b7a93"/></g><g class="wheel"><circle cx="222" cy="186" r="22" fill="#111"/><circle cx="222" cy="186" r="9" fill="#6b7a93"/><rect x="219" y="166" width="6" height="40" fill="#6b7a93"/></g><rect x="0" y="212" width="400" height="4" fill="#f5b800" opacity=".6"/></svg>`}
 const TCOL={diesel:"#f5b800",electric:"#2f80ed",scissor:"#d62839"},TLET={diesel:"D",electric:"E",scissor:"S"};
 function tState(f){const w=worst(f);return f.status==="fault"||openFaults(f).length||w==="over"?"bad":f.status==="maintenance"?"mnt":w==="soon"?"warn":f.status==="standby"?"idle":"ok"}
 const TLAB={bad:"يحتاج تدخل",mnt:"في الصيانة",warn:"صيانة قريبة",idle:"احتياطي",ok:"سليم"};
@@ -240,9 +273,15 @@ function dash(){const F=S.forklifts,n=F.length,st=F.map(tState);
   const wk=F.filter(weeklyDone).length,wkp=n?Math.round(wk/n*100):0;
   const ringc=pct>=80?"#2ecc71":pct>=60?"#f5b800":"#ff5468";
   const hr=new Date().getHours(),greet=hr<12?"صباح الخير":hr<18?"مساء الخير":"مساء النور";
-  const cmd=`<section class="cmd"><div class="cmd-l"><span class="pill">لينك مصر · مركز متابعة الكلاركات</span><h1>${greet}، ده وضع الأسطول الآن</h1>
-  <p>${n} كلارك في ${new Set(F.map(f=>f.factory||"-")).size} مواقع. ${cnt("bad")?`<b class="neg">${cnt("bad")} محتاج تدخل</b>`:"<b class='pos'>لا يوجد ما يحتاج تدخل</b>"}${cnt("warn")?` · ${cnt("warn")} صيانة قريبة`:""}.</p>
+  const zc=new Set(F.map(f=>f.factory||"-")).size,bad=cnt("bad"),warn=cnt("warn");
+  const head=bad?`${bad} كلارك يحتاج تدخل اليوم`:warn?`الأسطول مستقر مع ${warn} صيانات قريبة`:"الأسطول بحالة ممتازة";
+  const nx=F.flatMap(f=>svc(f).map(s=>({f,s}))).sort((a,b)=>a.s.rem-b.s.rem)[0];
+  const nxt=nx?`<span class="chipx">أقرب صيانة: <b>${esc(nx.f.code)}</b> · صيانة ${fmt(nx.s.L)} ${nx.s.rem<0?`متأخرة ${fmt(-nx.s.rem)} س`:`بعد ${fmt(nx.s.rem)} ساعة`}</span>`:"";
+  const dt=new Date().toLocaleDateString(LANG==="en"?"en-GB":"ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const cmd=`<section class="cmd"><div class="cmd-l">${logo(36)}<div class="eb">${greet} · ${dt}</div><h1><i class="sd ${bad?"b":warn?"w":"g"}"></i>${head}</h1>
+  <p>${n} كلارك موزعة على ${zc} مواقع${nxt?" ":""}${nxt}</p>
   <div class="cmd-k"><div><b class="num">${wkp}%</b><span>التزام الإدخال الأسبوعي</span></div><div><b class="num">${fmt(F.reduce((a,f)=>a+ +f.hours,0))}</b><span>إجمالي ساعات التشغيل</span></div><div><b class="num">${S.faults.filter(x=>x.status==="open").length}</b><span>أعطال مفتوحة</span></div></div></div>
+  <div class="cmd-m">${heroSvg()}</div>
   <div class="cmd-r"><svg viewBox="0 0 140 140" class="ring"><circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="70" cy="70" r="52" fill="none" stroke="${ringc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pct*3.267} 327" transform="rotate(-90 70 70)" class="ringv"/></svg>
   <div class="ring-t"><b class="num">${pct}%</b><span>جاهزية الأسطول</span></div></div></section>`;
   const tile=(c,v,l,k)=>`<div class="tile" style="--c:${c}"><i></i><b class="num">${v}</b><span>${l}</span></div>`;
@@ -306,7 +345,7 @@ async function adminLoad(){if(S.adminLoaded&&Date.now()-S.adminLoaded<2000)retur
   const sig=JSON.stringify([a.data,b.data]);if(sig!==S.adminSig&&!a.error){S.members=a.data;S.vlinks=b.data||[];S.adminSig=sig;if(route().p==="admin")render()}}
 function labels(){const base=location.origin+location.pathname;
   return`<div class="row sp noprint"><h1>ملصقات QR</h1><button class="btn pri" data-act="print">طباعة</button></div><p class="sub noprint">كل ملصق يفتح نموذج إدخال قراءة الكلارك مباشرة (بعد تسجيل الدخول). العنوان: ${esc(base)}</p>
-  <div class="labels">${S.forklifts.map(f=>`<div class="label"><div style="font-weight:700;color:#14284b">لينك مصر</div><b>${esc(f.code)}</b><div>${esc(f.name||"")} · ${TYPES[f.type]}</div><div class="q" data-qr="${esc(base+"#/q/"+encodeURIComponent(f.code))}"></div><div>امسح لتسجيل القراءة</div></div>`).join("")}</div>`}
+  <div class="labels">${S.forklifts.map(f=>`<div class="label"><img src="logo.png" alt="Link Misr" style="height:34px"><b>${esc(f.code)}</b><div>${esc(f.name||"")} · ${TYPES[f.type]}</div><div class="q" data-qr="${esc(base+"#/q/"+encodeURIComponent(f.code))}"></div><div>امسح لتسجيل القراءة</div></div>`).join("")}</div>`}
 function drawQR(){document.querySelectorAll("[data-qr]").forEach(e=>{e.innerHTML="";try{new QRCode(e,{text:e.dataset.qr,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}catch{e.textContent="QR غير متاح"}})}
 
 /* ====== النماذج ====== */
@@ -321,7 +360,7 @@ function entryForm(f,sa){const lv=f.type==="electric"?"شحن البطارية %
   <label>ملاحظات<textarea name="notes" rows="2"></textarea></label><button class="btn pri">حفظ القراءة</button></form>`}
 function qrPage(f){if(!f)return`<div class="login card"><h1>الكلارك غير موجود</h1><p class="sub">تأكد من الملصق أو حدّث التطبيق.</p><a href="#/dash">فتح التطبيق</a></div>`;
   if(qdone===f.id)return`<div class="login card"><h1>✓ تم الحفظ</h1><p class="sub">${esc(qdone_msg)}</p><button class="btn pri" onclick="qdone=null;render()">قراءة أخرى</button> <a class="btn" href="#/f/${esc(f.code)}">تفاصيل الكلارك</a></div>`;
-  return`<div style="max-width:560px;margin:0 auto;padding:16px"><div class="brand" style="color:var(--navy)">لينك مصر · إدارة الكلاركات</div><div class="card">${canWrite()?entryForm(f,true):'<p>حسابك للمشاهدة فقط ولا يسمح بالتسجيل.</p>'}</div><p class="sub"><a href="#/f/${esc(f.code)}">تفاصيل الكلارك</a> · <a href="#/dash">فتح التطبيق</a></p></div>`}
+  return`<div style="max-width:560px;margin:0 auto;padding:16px">${tbar()}<div style="margin-bottom:12px"><img src="logo.png" alt="Link Misr" style="height:40px"></div><div class="card">${canWrite()?entryForm(f,true):'<p>حسابك للمشاهدة فقط ولا يسمح بالتسجيل.</p>'}</div><p class="sub"><a href="#/f/${esc(f.code)}">تفاصيل الكلارك</a> · <a href="#/dash">فتح التطبيق</a></p></div>`}
 let qdone_msg="";
 function fForm(f){f=f||{type:"diesel",status:"running",hours:0,init_service_hours:0};
   const i=(n,l,t="text",x="")=>`<label>${l}<input name="${n}" type="${t}" value="${esc(f[n]??"")}" ${x}></label>`;
@@ -378,7 +417,8 @@ const simple=(act,title,body,btn="حفظ")=>`<form data-form="${act.f}" ${Object
 
 /* ====== الأحداث ====== */
 const ACT={
-  theme(){S.theme=S.theme==="dark"?"":"dark";localStorage.fk_theme=S.theme;document.documentElement.dataset.theme=S.theme},
+  theme(){S.theme=S.theme==="dark"?"":"dark";localStorage.fk_theme=S.theme;document.documentElement.dataset.theme=S.theme;rerender()},
+  lang(){LANG=LANG==="en"?"ar":"en";localStorage.fk_lang=LANG;closeModal();rerender()},
   async out(){await sb.auth.signOut();location.hash="";location.reload()},
   entry(d){modal(entryForm(byId(d.id),false))},
   svc(d){const f=byId(d.id),lv=d.level?+d.level:null,opts=levelsOf(f).map(p=>`<option value="${p.level_hours}" ${+p.level_hours===lv?"selected":""}>${fmt(p.level_hours)} ساعة</option>`).join("");
@@ -404,7 +444,7 @@ const ACT={
 document.addEventListener("click",e=>{
   if(e.target.id==="modal")return closeModal();
   const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();
-  if(S.view&&!["theme"].includes(a.dataset.act))return;
+  if(S.view&&!["theme","lang"].includes(a.dataset.act))return;
   ACT[a.dataset.act]&&ACT[a.dataset.act](a.dataset)});
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,fn=FORMS[f.dataset.form];if(!fn||S.view)return;
   const b=f.querySelector("button");if(b)b.disabled=true;try{await fn(f,new FormData(f))}finally{if(b)b.disabled=false}});
@@ -413,7 +453,7 @@ const busy=()=>$("#modal").classList.contains("on")||/INPUT|TEXTAREA|SELECT/.tes
 const refresh=async()=>{await load();if(!busy())render()};
 
 /* ====== الدخول والتشغيل ====== */
-function loginScreen(msg){$("#app").innerHTML=`<div class="login"><div class="card"><div class="brand" style="color:var(--navy);border:0">لينك مصر · إدارة الكلاركات</div>
+function loginScreen(msg){$("#app").innerHTML=`<div class="login">${tbar()}<div class="card"><div style="text-align:center;margin-bottom:14px"><img src="logo.png" alt="Link Misr" style="height:46px"><div class="sub" style="margin:6px 0 0">إدارة الكلاركات</div></div>
   <form id="lf"><label>الإيميل<input type="email" id="em" value="${esc(localStorage.fk_email||"")}" required autocomplete="username"></label><label>الباسورد<input type="password" id="pw" required autocomplete="current-password"></label>
   <button class="btn pri">دخول</button><div class="sub" style="font-size:11px">${BUILD}</div><div style="color:var(--bad)">${esc(msg||"")}</div></form></div></div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const em=$("#em").value.trim();localStorage.fk_email=em;
@@ -425,6 +465,7 @@ async function boot(session){S.user=session.user;
   S.role=role;await load();render();flush();
   let t;sb.channel("fk").on("postgres_changes",{event:"*",schema:"public"},()=>{clearTimeout(t);t=setTimeout(refresh,600)}).subscribe();
   setInterval(()=>{if(navigator.onLine)refresh()},120000)}
+if(LANG==="en")trNode(document.body);
 (async function init(){
   if(!CFG.URL.startsWith("http")){$("#app").innerHTML='<div class="login card"><h1>الإعداد ناقص</h1><p class="sub">ضع رابط مشروع Supabase والمفتاح anon في أول ملف index.html.</p></div>';return}
   const clean=x=>String(x).replace(/[^\x21-\x7E]/g,"");
