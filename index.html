@@ -366,7 +366,7 @@ function loginScreen(msg){$("#app").innerHTML=`<div class="login"><div class="ca
   <button class="btn pri">دخول</button><div style="color:var(--bad)">${esc(msg||"")}</div></form></div></div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const em=$("#em").value.trim();localStorage.fk_email=em;
     const{data,error}=await sb.auth.signInWithPassword({email:em,password:$("#pw").value});
-    if(error)return loginScreen("الإيميل أو الباسورد غير صحيح");boot(data.session)}}
+    if(error)return loginScreen(error.message);boot(data.session)}}
 async function boot(session){S.user=session.user;
   const{data:role}=await sb.rpc("my_role");
   if(!role){$("#app").innerHTML=`<div class="login card"><h1>حسابك غير مضاف لفريق العمل</h1><p class="sub">اطلب من الأدمن إضافة إيميلك.</p><button class="btn" id="so">خروج</button></div>`;$("#so").onclick=async()=>{await sb.auth.signOut();location.reload()};return}
