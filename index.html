@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14284b">
-<title> الكلاركات | لينك مصر </title>
+<title>إدارة الكلاركات | لينك مصر</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -90,7 +90,8 @@ form{display:grid;gap:12px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* ====== الإعدادات: ضع رابط مشروع Supabase والمفتاح anon فقط (ممنوع service_role) ====== */
-const CFG={URL:"https://pppmmhdtqiyqxkcsbvta.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwcG1taGR0cWl5cXhrY3NidnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTAxMzksImV4cCI6MjExMjE4NjEzOX0.vOWCg6XVA4YRSUYvatAVkdun6JFY8x3uDgEYiRiLLOUا"};
+const CFG={URL:"https://pppmmhdtqiyqxkcsbvta.supabase.co",KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwcG1taGR0cWl5cXhrY3NidnRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTAxMzksImV4cCI6MjExMjE4NjEzOX0.vOWCg6XVA4YRSUYvatAVkdun6JFY8x3uDgEYiRiLLOU"};
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TYPES={diesel:"ديزل",electric:"كهرباء",scissor:"سيزر ليفت"};
@@ -365,7 +366,7 @@ function loginScreen(msg){$("#app").innerHTML=`<div class="login"><div class="ca
   <button class="btn pri">دخول</button><div style="color:var(--bad)">${esc(msg||"")}</div></form></div></div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const em=$("#em").value.trim();localStorage.fk_email=em;
     const{data,error}=await sb.auth.signInWithPassword({email:em,password:$("#pw").value});
-    if(error)return loginScreen(error.message);boot(data.session)}}
+    if(error)return loginScreen(error.message==="Invalid login credentials"?"الإيميل أو الباسورد غير صحيح":error.message);boot(data.session)}}
 async function boot(session){S.user=session.user;
   const{data:role}=await sb.rpc("my_role");
   if(!role){$("#app").innerHTML=`<div class="login card"><h1>حسابك غير مضاف لفريق العمل</h1><p class="sub">اطلب من الأدمن إضافة إيميلك.</p><button class="btn" id="so">خروج</button></div>`;$("#so").onclick=async()=>{await sb.auth.signOut();location.reload()};return}
