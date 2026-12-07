@@ -260,9 +260,9 @@ on conflict (type, level_hours) do nothing;
 
 -- ---------- الأدمن (غيّر الإيميل!) ----------
 insert into public.members(email, name, role)
-values (lower('YOUR_EMAIL@example.com'), 'المدير', 'admin')
+values (lower('abanobsamir25@gmail.com'), 'المدير', 'admin')
 on conflict (email) do update set role = 'admin';
 
 -- أمثلة (شيل -- لتفعيلها بعد ما تنشئ الحسابات من Authentication > Users):
--- insert into public.members(email, name, role) values (lower('tech@linkmisr.com'), 'فريق الفنيين', 'operator') on conflict (email) do nothing;
+-- insert into public.members(email, name, role) values (lower('abanob.samir@linkmisr.com'), 'فريق الفنيين', 'operator') on conflict (email) do nothing;
 -- insert into public.members(email, name, role) values (lower('manager@linkmisr.com'), 'الإدارة', 'viewer') on conflict (email) do nothing;
