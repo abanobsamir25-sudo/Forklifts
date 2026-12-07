@@ -125,6 +125,13 @@ aside .brand{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .login .tb{justify-content:center}
 @media(max-width:820px){.cmd-m{width:70%;align-self:center}.cmd h1{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.sd{animation:none}}
+
+.cmd{padding:22px 28px;min-height:190px}
+.cmd .tb{position:absolute;top:14px;inset-inline-end:14px;margin:0;z-index:3}
+.cmd .tb .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}.cmd .tb .btn:hover{background:rgba(255,255,255,.22)}
+.dw{font-size:34px;font-weight:700;margin-top:16px;line-height:1.1}.dd{opacity:.8;margin-top:6px;font-size:16px}
+.cmd-m{width:min(380px,40%)}
+@media(max-width:820px){.cmd{flex-direction:column-reverse;align-items:flex-start;padding:18px;padding-top:52px}.cmd-m{width:75%}.dw{font-size:26px}}
 </style>
 </head>
 <body>
@@ -255,7 +262,7 @@ function render(){
   const nav=items.map(([k,t])=>`<a class="nav ${p===k?"on":""}" href="#/${k}"><span>${t}</span>${k==="alerts"&&na?`<span class="b">${na}</span>`:""}</a>`).join("");
   app.innerHTML=`<div id="shell"><aside><div class="brand">${logo(30)}<small>إدارة الكلاركات</small></div>${nav}
   <div class="side-foot">${S.view?"وضع المشاهدة":esc(S.user?.email||"")+"<br>"+ROLES[S.role]}<br>${S.view?"":`<a href="#" data-act="out" style="color:#fff">خروج</a>`}</div></aside>
-  <main>${tbar()}${S.view?'<div class="hint noprint" style="margin-bottom:12px">أنت في وضع المشاهدة فقط. لا يمكن التعديل.</div>':""}${page}</main></div><div class="tabsm">${nav}</div>`;
+  <main>${p==="dash"?"":tbar()}${S.view?'<div class="hint noprint" style="margin-bottom:12px">أنت في وضع المشاهدة فقط. لا يمكن التعديل.</div>':""}${page}</main></div><div class="tabsm">${nav}</div>`;
   if(p==="labels")drawQR();
 }
 function heroSvg(){return`<svg class="hero-svg" viewBox="0 0 400 230" aria-hidden="true"><g class="lift"><rect x="282" y="30" width="12" height="150" rx="4" fill="#cfd9ec"/><rect x="306" y="30" width="8" height="150" rx="4" fill="#9fb2d3"/><rect x="262" y="160" width="100" height="9" rx="3" fill="#e9eef8"/><rect x="300" y="116" width="52" height="44" rx="4" fill="#c58a4a"/><rect x="300" y="116" width="52" height="8" fill="#a8723a"/></g><path d="M50 175V112q0-24 24-24h70l26-34h50v121z" fill="#f5b800"/><rect x="154" y="62" width="62" height="44" rx="6" fill="#0e1d38" opacity=".85"/><rect x="60" y="120" width="120" height="10" rx="3" fill="#111" opacity=".25"/><g class="wheel"><circle cx="105" cy="182" r="28" fill="#111"/><circle cx="105" cy="182" r="12" fill="#6b7a93"/><rect x="102" y="156" width="6" height="52" fill="#6b7a93"/></g><g class="wheel"><circle cx="222" cy="186" r="22" fill="#111"/><circle cx="222" cy="186" r="9" fill="#6b7a93"/><rect x="219" y="166" width="6" height="40" fill="#6b7a93"/></g><rect x="0" y="212" width="400" height="4" fill="#f5b800" opacity=".6"/></svg>`}
@@ -272,18 +279,9 @@ function dash(){const F=S.forklifts,n=F.length,st=F.map(tState);
   const ready=F.filter((f,i)=>st[i]!=="bad"&&st[i]!=="mnt").length,pct=n?Math.round(ready/n*100):0;
   const wk=F.filter(weeklyDone).length,wkp=n?Math.round(wk/n*100):0;
   const ringc=pct>=80?"#2ecc71":pct>=60?"#f5b800":"#ff5468";
-  const hr=new Date().getHours(),greet=hr<12?"صباح الخير":hr<18?"مساء الخير":"مساء النور";
-  const zc=new Set(F.map(f=>f.factory||"-")).size,bad=cnt("bad"),warn=cnt("warn");
-  const head=bad?`${bad} كلارك يحتاج تدخل اليوم`:warn?`الأسطول مستقر مع ${warn} صيانات قريبة`:"الأسطول بحالة ممتازة";
-  const nx=F.flatMap(f=>svc(f).map(s=>({f,s}))).sort((a,b)=>a.s.rem-b.s.rem)[0];
-  const nxt=nx?`<span class="chipx">أقرب صيانة: <b>${esc(nx.f.code)}</b> · صيانة ${fmt(nx.s.L)} ${nx.s.rem<0?`متأخرة ${fmt(-nx.s.rem)} س`:`بعد ${fmt(nx.s.rem)} ساعة`}</span>`:"";
-  const dt=new Date().toLocaleDateString(LANG==="en"?"en-GB":"ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  const cmd=`<section class="cmd"><div class="cmd-l">${logo(36)}<div class="eb">${greet} · ${dt}</div><h1><i class="sd ${bad?"b":warn?"w":"g"}"></i>${head}</h1>
-  <p>${n} كلارك موزعة على ${zc} مواقع${nxt?" ":""}${nxt}</p>
-  <div class="cmd-k"><div><b class="num">${wkp}%</b><span>التزام الإدخال الأسبوعي</span></div><div><b class="num">${fmt(F.reduce((a,f)=>a+ +f.hours,0))}</b><span>إجمالي ساعات التشغيل</span></div><div><b class="num">${S.faults.filter(x=>x.status==="open").length}</b><span>أعطال مفتوحة</span></div></div></div>
-  <div class="cmd-m">${heroSvg()}</div>
-  <div class="cmd-r"><svg viewBox="0 0 140 140" class="ring"><circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle cx="70" cy="70" r="52" fill="none" stroke="${ringc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pct*3.267} 327" transform="rotate(-90 70 70)" class="ringv"/></svg>
-  <div class="ring-t"><b class="num">${pct}%</b><span>جاهزية الأسطول</span></div></div></section>`;
+  const loc=LANG==="en"?"en-GB":"ar-EG-u-nu-latn",now=new Date();
+  const wd=now.toLocaleDateString(loc,{weekday:"long"}),dd=now.toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
+  const cmd=`<section class="cmd">${tbar()}<div class="cmd-l">${logo(40)}<div class="dw">${wd}</div><div class="dd">${dd}</div></div><div class="cmd-m">${heroSvg()}</div></section>`;
   const tile=(c,v,l,k)=>`<div class="tile" style="--c:${c}"><i></i><b class="num">${v}</b><span>${l}</span></div>`;
   const tiles=`<div class="tiles">${tile("#2ecc71",cnt("ok"),"سليم")}${tile("#f5b800",cnt("warn"),"صيانة قريبة")}${tile("#ff5468",cnt("bad"),"يحتاج تدخل")}${tile("#2f80ed",cnt("mnt"),"في الصيانة")}${tile("#8a99b3",cnt("idle"),"احتياطي")}</div>`;
   const zones={};F.forEach((f,i)=>(zones[f.factory||"غير محدد"]??=[]).push([f,st[i]]));
@@ -295,7 +293,8 @@ function dash(){const F=S.forklifts,n=F.length,st=F.map(tState);
   const tn=Object.keys(TYPES).map(t=>[t,F.filter(f=>f.type===t).length]);let acc=0;
   const grad=n?tn.map(([t,c])=>{const a=acc/n*360;acc+=c;return`${TCOL[t]} ${a}deg ${acc/n*360}deg`}).join(","):"#e0e6ef 0 360deg";
   const mx=Math.max(1,...F.map(f=>+f.hours)),top=[...F].sort((a,b)=>b.hours-a.hours).slice(0,5).map(f=>`<div style="margin:8px 0"><div class="row sp"><small>${esc(f.code.replace(/^LM/,""))}</small><small class="num">${fmt(f.hours)}</small></div><div class="bar"><i style="width:${f.hours/mx*100}%;background:${TCOL[f.type]}"></i></div></div>`).join("");
-  return cmd+tiles+`<h2>خريطة الأسطول الآن</h2><div class="card plant"><div class="legend">${legend}</div><div class="zones">${map||'<p class="sub">أضف كلاركات لتظهر الخريطة</p>'}</div></div>
+  const tiles2=`<div class="tiles" style="margin-top:12px">${tile(ringc,pct+"%","جاهزية الأسطول")}${tile("#2f80ed",wkp+"%","التزام الإدخال الأسبوعي")}${tile("#14284b",fmt(F.reduce((a,f)=>a+ +f.hours,0)),"إجمالي ساعات التشغيل")}${tile(S.faults.some(x=>x.status==="open")?"#ff5468":"#2ecc71",S.faults.filter(x=>x.status==="open").length,"أعطال مفتوحة")}</div>`;
+  return cmd+tiles+tiles2+`<h2>خريطة الأسطول الآن</h2><div class="card plant"><div class="legend">${legend}</div><div class="zones">${map||'<p class="sub">أضف كلاركات لتظهر الخريطة</p>'}</div></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:14px"><div class="card"><h3 class="ct">مدرج الصيانة <small>الأقرب أولًا</small></h3>${runway}</div>
   <div class="card"><h3 class="ct">آخر النشاط</h3>${act}</div>
   <div class="card"><h3 class="ct">تركيبة الأسطول</h3><div class="row" style="gap:18px"><div class="donut" style="background:conic-gradient(${grad})"><span class="num">${n}</span></div><div>${tn.map(([t,c])=>`<div class="row" style="gap:8px;margin:4px 0"><i class="dot" style="background:${TCOL[t]}"></i>${TYPES[t]} <b class="num">${c}</b></div>`).join("")}</div></div><h3 class="ct" style="margin-top:18px">الأعلى تشغيلًا <small>بالساعات</small></h3>${top||"—"}</div></div>`}
